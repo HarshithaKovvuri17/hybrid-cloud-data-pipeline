@@ -1,0 +1,6 @@
+{
+  "event_type": "file_uploaded",
+  "file_name": "sales_data.csv",
+  "source": "s3",
+  "timestamp": "2026-01-30T20:30:00"
+}

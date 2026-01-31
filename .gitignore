@@ -1,0 +1,19 @@
+# Terraform
+terraform/.terraform/
+terraform/.terraform.lock.hcl
+terraform/terraform.tfstate
+terraform/terraform.tfstate.backup
+
+# LocalStack
+localstack_data/
+
+# Build
+build/
+
+# Python
+__pycache__/
+*.pyc
+.env
+
+#Docker
+.log

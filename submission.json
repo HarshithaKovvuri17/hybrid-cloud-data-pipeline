@@ -1,0 +1,42 @@
+{
+  "project_name": "Hybrid Cloud Data Pipeline",
+  "author": "Kovvuri Harshitha",
+  "description": "A hybrid cloud data pipeline that captures AWS S3 events via SQS (LocalStack), processes them using a Dockerized Python bridge, publishes to Google Pub/Sub, and persists data into Cloud SQL (PostgreSQL) with failure handling via DLQ.",
+  "architecture": {
+    "aws_local": [
+      "S3 (LocalStack)",
+      "SQS (Primary Queue)",
+      "SQS (Dead Letter Queue)",
+      "DynamoDB"
+    ],
+    "bridge_service": "Dockerized Python application polling SQS and publishing to GCP Pub/Sub",
+    "gcp": [
+      "Pub/Sub",
+      "Cloud Function (Processor)",
+      "Cloud SQL (PostgreSQL)"
+    ]
+  },
+  "technologies": {
+    "language": "Python",
+    "containerization": "Docker & Docker Compose",
+    "infrastructure_as_code": "Terraform",
+    "aws_sdk": "boto3",
+    "gcp_sdk": "google-cloud-pubsub",
+    "database": "PostgreSQL"
+  },
+  "features": [
+    "Event-driven architecture",
+    "SQS polling with retry logic",
+    "Dead Letter Queue handling",
+    "Health check endpoint",
+    "Cross-cloud message processing",
+    "Infrastructure provisioning using Terraform"
+  ],
+  "how_to_run": [
+    "docker compose up --build -d",
+    "terraform init",
+    "terraform apply",
+    "curl http://localhost:8081/health"
+  ],
+  "status": "COMPLETED"
+}

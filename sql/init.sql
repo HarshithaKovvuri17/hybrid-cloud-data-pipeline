@@ -1,0 +1,7 @@
+CREATE TABLE IF NOT EXISTS events (
+    id SERIAL PRIMARY KEY,
+    event_type TEXT,
+    payload JSONB,
+    status TEXT DEFAULT 'RECEIVED',
+    received_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);

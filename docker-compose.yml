@@ -1,0 +1,53 @@
+services:
+  localstack:
+    image: localstack/localstack:latest
+    container_name: localstack_main
+    ports:
+      - "4566:4566"
+    environment:
+      SERVICES: s3,sqs
+      AWS_DEFAULT_REGION: us-east-1
+      DEBUG: 1
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    restart: unless-stopped
+
+  postgres:
+    image: postgres:13
+    container_name: postgres_db
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_DB: pipelinedb
+      POSTGRES_USER: pipelineuser
+      POSTGRES_PASSWORD: pipelinepass
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./sql/init.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pipelineuser"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  bridge_app:
+    build: src/bridge
+    container_name: bridge_app
+    ports:
+      - "8081:8081"
+    depends_on:
+      - localstack
+      - postgres
+    environment:
+      AWS_REGION: us-east-1
+      SQS_ENDPOINT: http://localstack:4566
+      QUEUE_NAME: hybrid-cloud-queue
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: pipelinedb
+      DB_USER: pipelineuser
+      DB_PASSWORD: pipelinepass
+    restart: always
+
+volumes:
+  postgres_data:
